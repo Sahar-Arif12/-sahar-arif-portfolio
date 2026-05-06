@@ -1,0 +1,1 @@
+export { FloatingAvatar } from "./FloatingAvatar";
