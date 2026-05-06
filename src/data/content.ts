@@ -27,12 +27,24 @@ export const availability = {
 /** Spotlight card below Hero — must match `projects[].id` */
 export const featuredProjectId = "indrive";
 
-/** File must live in `public/` — it is served at the site root (`/your-file.pdf`). Override name via `VITE_RESUME_FILENAME`. */
+/** File must live in `public/` (copied to `dist/` at build). Override name via `VITE_RESUME_FILENAME`. */
 const resumeFilename = String(import.meta.env?.VITE_RESUME_FILENAME ?? "")
   .trim()
   .replace(/^\/+/, "") || "resume.pdf";
 
-export const resumePdfPath = `/${resumeFilename}`;
+/** Respect Vite `base` (e.g. GitHub Pages `/repo/`) and encode filenames (spaces, parens) for valid URLs */
+function publicAssetUrl(file: string): string {
+  const base = import.meta.env.BASE_URL ?? "/";
+  const name = file.replace(/^\/+/, "");
+  const encoded = name
+    .split("/")
+    .filter(Boolean)
+    .map((seg) => encodeURIComponent(seg))
+    .join("/");
+  return `${base}${encoded}`;
+}
+
+export const resumePdfPath = publicAssetUrl(resumeFilename);
 
 /** Suggested filename when saving — override with `VITE_RESUME_DOWNLOAD_AS` */
 export const resumePdfDownloadName =
@@ -89,40 +101,6 @@ export const heroTechPills = [
   "GenAI & RAG",
   "Git · GitHub · GitLab",
 ];
-
-/** Workspace-style gallery — replace `src` values with your own hosted images anytime. */
-export const codingGallery = [
-  {
-    src: "https://picsum.photos/seed/sahar-dev-1/1200/800",
-    alt: "Laptop on a desk with code on the screen",
-    caption: "Build & ship",
-  },
-  {
-    src: "https://picsum.photos/seed/sahar-dev-2/1200/800",
-    alt: "IDE with programming code",
-    caption: "In the editor",
-  },
-  {
-    src: "https://picsum.photos/seed/sahar-dev-3/1200/800",
-    alt: "Laptop showing development work",
-    caption: "Full-stack focus",
-  },
-  {
-    src: "https://picsum.photos/seed/sahar-dev-4/1200/800",
-    alt: "Hands typing on a keyboard with code",
-    caption: "Ship with care",
-  },
-  {
-    src: "https://picsum.photos/seed/sahar-dev-5/1200/800",
-    alt: "Developer workspace with monitors",
-    caption: "Deep work",
-  },
-  {
-    src: "https://picsum.photos/seed/sahar-dev-6/1200/800",
-    alt: "Code on a screen with syntax highlighting",
-    caption: "Clean architecture mindset",
-  },
-] as const;
 
 export const experience = [
   {

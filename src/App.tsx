@@ -10,7 +10,6 @@ import { Skills } from "./components/Skills";
 import { Education } from "./components/Education";
 import { FunnyThings } from "./components/FunnyThings";
 import { Testimonials } from "./components/Testimonials";
-import { Gallery } from "./components/Gallery";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
 import { PortfolioBotDock } from "./components/PortfolioBotDock";
@@ -20,7 +19,6 @@ import { ThemeProvider } from "./theme/ThemeProvider";
 
 const SECTION_IDS = [
   "about",
-  "gallery",
   "experience",
   "projects",
   "skills",
@@ -42,7 +40,6 @@ function AppShell() {
         <Hero />
         <FeaturedProject />
         <About />
-        <Gallery />
         <Experience />
         <Projects />
         <HiringStrip />
